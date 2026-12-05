@@ -51,7 +51,8 @@
     <div class="box">
         <h1>عالم الحب ❤️</h1>
         <p>أهلاً بك في عالم مليء بالحب والسعادة</p>
-        <button onclick="alert('الحب أجمل شيء في الحياة ❤️')">
+        <p id="message">اضغط على الزر لعرض رسالة ❤️</p>
+        <button onclick="newMessage()">"alert('الحب أجمل شيء في الحياة ❤️')">
             اضغط هنا ❤️
         </button>
     </div>
@@ -73,6 +74,31 @@ function createHeart() {
 }
 
 setInterval(createHeart, 300);
+    const messages = [
+    "أنت شخص مميز ❤️",
+    "ابتسم، فالحياة جميلة 🌹",
+    "وجودك يصنع فرقاً 💖",
+    "الأيام الجميلة قادمة ✨",
+    "كن دائماً مصدر سعادة 💕",
+    "أنت تستحق كل خير 🌸",
+    "الحب يبدأ بكلمة جميلة 💌",
+    "ابتسامتك أجمل هدية 😊",
+    "لا تتوقف عن نشر الخير ❤️",
+    "كل يوم يحمل أملاً جديداً 🌷"
+];
+
+let messageIndex = 0;
+
+function newMessage() {
+    document.getElementById("message").innerText =
+        messages[messageIndex];
+
+    messageIndex++;
+
+    if (messageIndex >= messages.length) {
+        messageIndex = 0;
+    }
+}
 </script>
 </body>
 </html>
