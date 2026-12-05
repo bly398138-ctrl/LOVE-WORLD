@@ -2,103 +2,192 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عالم الحب ❤️</title>
-    <style>
-        body {
-            background: linear-gradient(135deg, #ff758c, #ff7eb3);
-            color: white;
-            text-align: center;
-            font-family: Arial;
-            padding: 30px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVE WORLD ❤️ عالم الحب</title>
 
-        .box {
-            background: #ffffff25;
-            padding: 30px;
-            border-radius: 20px;
-            margin-top: 50px;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        h1 {
-            font-size: 35px;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #18051f, #53113d, #170b35);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
 
-        button {
-            background: white;
-            color: #ff4081;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 25px;
-            font-size: 18px;
-        }
-        @keyframes heartMove {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 1;
-    }
+.container {
+    width: 90%;
+    max-width: 650px;
+    margin: 80px auto;
+    padding: 30px 20px;
+    background: #ffffff15;
+    border: 1px solid #ff80b5;
+    border-radius: 25px;
+    box-shadow: 0 0 30px #ff329955;
+}
 
-    100% {
-        transform: translateY(-100vh) rotate(360deg);
+h1 {
+    color: #ff8fc5;
+    font-size: 35px;
+    text-shadow: 0 0 15px #ff1493;
+}
+
+.subtitle {
+    color: #ffd5e8;
+}
+
+#message {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    line-height: 1.8;
+    color: #fff;
+    margin: 25px 0;
+    padding: 15px;
+}
+
+button {
+    background: linear-gradient(45deg, #ff1493, #a000ff);
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 19px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff149377;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+#counter {
+    color: #ffc3df;
+    margin-top: 20px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: floatUp 5s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
         opacity: 0;
     }
-        }
-    </style>
+}
+
+footer {
+    margin-top: 30px;
+    color: #ffc3df;
+    font-size: 13px;
+}
+</style>
 </head>
+
 <body>
 
-    <div class="box">
-        <h1>عالم الحب ❤️</h1>
-        <p>أهلاً بك في عالم مليء بالحب والسعادة</p>
-        <p id="message">اضغط على الزر لعرض رسالة ❤️</p>
-        <button onclick="newMessage()">"alert('الحب أجمل شيء في الحياة ❤️')">
-            اضغط هنا ❤️
-        </button>
+<div class="container">
+    <h1>❤️ LOVE WORLD ❤️</h1>
+    <p class="subtitle">أهلاً بك في عالم الحب والجمال 🌹</p>
+
+    <div id="message">
+        اضغط على الزر واكتشف رسالة جديدة ❤️
     </div>
-<div class="hearts"></div>
+
+    <button onclick="newMessage()">
+        رسالة جديدة 💌
+    </button>
+
+    <p id="counter">الرسالة رقم 0 من 5000</p>
+
+    <footer>
+        LOVE WORLD - عالم الحب ❤️
+    </footer>
+</div>
 
 <script>
-function createHeart() {
-    const heart = document.createElement("div");
-    heart.innerHTML = "❤️";
-    heart.style.position = "fixed";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.bottom = "-30px";
-    heart.style.fontSize = "25px";
-    heart.style.animation = "heartMove 5s linear";
-    heart.style.pointerEvents = "none";
-    document.body.appendChild(heart);
+const messages = [];
 
-    setTimeout(() => heart.remove(), 5000);
-}
-
-setInterval(createHeart, 300);
-    const messages = [
-    "أنت شخص مميز ❤️",
-    "ابتسم، فالحياة جميلة 🌹",
-    "وجودك يصنع فرقاً 💖",
-    "الأيام الجميلة قادمة ✨",
-    "كن دائماً مصدر سعادة 💕",
-    "أنت تستحق كل خير 🌸",
-    "الحب يبدأ بكلمة جميلة 💌",
-    "ابتسامتك أجمل هدية 😊",
-    "لا تتوقف عن نشر الخير ❤️",
-    "كل يوم يحمل أملاً جديداً 🌷"
+const beginnings = [
+    "أنت شخص مميز",
+    "ابتسم دائماً",
+    "الحياة جميلة",
+    "وجودك مهم",
+    "أنت تستحق الخير",
+    "القلب الجميل",
+    "كل يوم جديد",
+    "الأمل موجود",
+    "الكلمة الطيبة",
+    "السعادة تبدأ"
 ];
 
-let messageIndex = 0;
+const endings = [
+    "ويستحق كل الحب ❤️",
+    "فلا تفقد الأمل 🌹",
+    "ويصنع فرقاً جميلاً ✨",
+    "فابتسم دائماً 😊",
+    "ويجعل الحياة أجمل 💖",
+    "ولا تنسَ قيمتك 🌸",
+    "وانشر الخير 💌",
+    "واستمتع بكل لحظة 🌷",
+    "فأنت تستحق الأفضل 💕",
+    "واجعل قلبك سعيداً ❤️"
+];
+
+for (let i = 0; i < 5000; i++) {
+    const a = beginnings[i % beginnings.length];
+    const b = endings[Math.floor(i / beginnings.length) % endings.length];
+
+    messages.push(a + " " + b);
+}
+
+let index = 0;
 
 function newMessage() {
-    document.getElementById("message").innerText =
-        messages[messageIndex];
+    document.getElementById("message").textContent =
+        messages[index];
 
-    messageIndex++;
+    document.getElementById("counter").textContent =
+        "الرسالة رقم " + (index + 1) + " من 5000";
 
-    if (messageIndex >= messages.length) {
-        messageIndex = 0;
+    index++;
+
+    if (index >= messages.length) {
+        index = 0;
     }
 }
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = ["❤️", "💖", "💕", "💗", "🌹"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 400);
 </script>
+
 </body>
 </html>
